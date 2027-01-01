@@ -1,0 +1,47 @@
+name: Check the official IRS form
+
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: ["scripts/**", ".github/workflows/check-irs-form.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:form -- "$RUNNER_TEMP/report.md"
+
+      - name: Open an issue for changes that have none yet
+        if: github.event_name != 'pull_request'
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          [ -f "$report" ] || exit 0
+          title="Formulário do IRS alterado ($(sha256sum "$report" | cut -c1-8))"
+          existing=$(gh issue list --state all --limit 200 --json title \
+            --jq '.[].title' | grep -cxF "$title" || true)
+          [ "$existing" -eq 0 ] || exit 0
+          gh issue create --title "$title" --body-file "$report" \
+            --assignee "$GITHUB_REPOSITORY_OWNER"
+
+      # GitHub stops schedules after 60 days without commits. Enabling the
+      # workflow again restarts that count.
+      - name: Keep the schedule active
+        if: github.event_name == 'schedule'
+        run: gh workflow enable check-irs-form.yml

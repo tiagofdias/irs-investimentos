@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xs:simpleType name="Cat_M3V2026_Anos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnosExResidentes">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="NIFType">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_CodigoAtividadePortaria2010">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_CodigoAtividadePortaria2019">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_CodigoAtividadeArt151CIRS">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_SimNao">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="RadioEstadoCivil">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP1" value="1" />
+			<xs:enumeration id="OP2" value="2" />
+			<xs:enumeration id="OP3" value="3" />
+			<xs:enumeration id="OP4" value="4" />
+			<xs:enumeration id="OP5" value="5" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioSN">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="Sim" value="S" />
+			<xs:enumeration id="Nao" value="N" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_SimNaoContabilistaSuplente">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP44" value="S" />
+			<xs:enumeration id="OP45" value="N" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioAreaResidenciaResidente">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP12" value="1" />
+			<xs:enumeration id="OP13" value="2" />
+			<xs:enumeration id="OP14" value="3" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioAreaResidenciaNaoResidente">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP15" value="4" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_PaisesEEESemPortugal">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="RadioTributacaoRegime">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP7" value="7" />
+			<xs:enumeration id="OP8" value="8" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioOpcaoTaxasRegras">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP9" value="9" />
+			<xs:enumeration id="OP10" value="10" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioModalidadePagamento">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP16" value="1" />
+			<xs:enumeration id="OP17" value="2" />
+			<xs:enumeration id="OP18" value="3" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Unsigned_Decimal_12">
+		<xs:restriction base="xs:decimal">
+			<xs:fractionDigits value="2" />
+			<xs:totalDigits value="12" />
+			<xs:minInclusive value="0" />
+		</xs:restriction>
+	</xs:simpleType>
+    <!-- 12(S) -->
+    <xs:simpleType name="Signed_Decimal_11">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="2" />
+            <xs:totalDigits value="11" />
+        </xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="Unsigned_Decimal_13">
+		<xs:restriction base="xs:decimal">
+			<xs:fractionDigits value="2" />
+			<xs:totalDigits value="13" />
+			<xs:minInclusive value="0" />
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- 13(S) -->
+	<xs:simpleType name="Signed_Decimal_12">
+		<xs:restriction base="xs:decimal">
+			<xs:fractionDigits value="2" />
+			<xs:totalDigits value="12" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Unsigned_Decimal_14">
+		<xs:restriction base="xs:decimal">
+			<xs:fractionDigits value="2" />
+			<xs:totalDigits value="14" />
+			<xs:minInclusive value="0" />
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- 14(S) -->
+	<xs:simpleType name="Signed_Decimal_13">
+		<xs:restriction base="xs:decimal">
+			<xs:fractionDigits value="2" />
+			<xs:totalDigits value="13" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Unsigned_Decimal_15">
+		<xs:restriction base="xs:decimal">
+			<xs:fractionDigits value="2" />
+			<xs:totalDigits value="15" />
+			<xs:minInclusive value="0" />
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- 15(S) -->
+	<xs:simpleType name="Signed_Decimal_14">
+		<xs:restriction base="xs:decimal">
+			<xs:fractionDigits value="2" />
+			<xs:totalDigits value="14" />
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- 16(S) -->
+	<xs:simpleType name="Signed_Decimal_15">
+		<xs:restriction base="xs:decimal">
+			<xs:fractionDigits value="2" />
+			<xs:totalDigits value="15" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_PaisesNaoEEEE">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="RadioNaturezaDaDeclaracao">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP19" value="1" />
+			<xs:enumeration id="OP20" value="2" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioNaturezaDaDeclaracaoPrazo">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP21" value="1" />
+			<xs:enumeration id="OP22" value="2" />
+			<xs:enumeration id="OP23" value="3" />
+			<xs:enumeration id="OP24" value="5" />
+			<xs:enumeration id="OP37" value="6" />
+			<xs:enumeration id="OP43" value="7" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioEntidadesBeneficiariasIRS">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP25" value="1" />
+			<xs:enumeration id="OP26" value="2" />
+			<xs:enumeration id="OP35" value="3" />
+			<xs:enumeration id="OP36" value="4" />
+			<xs:enumeration id="OP42" value="5" />
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- SPA,SPB,C(Q6A.C01),F -->
+	<xs:simpleType name="Cat_M3V2026_RostoTitularesCF">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<!-- SPA,SPB,F,D(i),AF(i),DG(i) -->
+	<xs:simpleType name="Cat_M3V2026_RostoTitularesFDependentes">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<!-- SPA,SPB,C(Q6A.C01),F,D(i),AF(i),DG(i) -->
+	<xs:simpleType name="Cat_M3V2026_RostoTitularesCFDependentes">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_RostoTitulares">
+        <xs:restriction base="xs:string" />
+    </xs:simpleType>
+	<!-- SPA,SPB,F -->
+	<xs:simpleType name="Cat_M3V2026_RostoTitularesABF">
+        <xs:restriction base="xs:string" />
+    </xs:simpleType>
+	<!-- D(i),AF(i),DG(i) -->
+	<xs:simpleType name="Cat_M3V2026_RostoDependentes">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_RostoQ13CategoriaRendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+
+	<!-- Catálogos usados nos anexos B e C-->
+	<xs:simpleType name="Cat_M3V2026_AfetacaoRegimeTransitorio">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AfetacaoOuDesafetacaoBensImoveis">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+
+	<!-- anexo A -->
+	<xs:simpleType name="Cat_M3V2026_AnexoAQ4ARendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoAQ4BRendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoAQ4CDespesas">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoAQ4D1Rendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoAQ4D2Rendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoAQ5Rendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_ProfissaoCodigo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_NivelQualificacaoQNQ">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoAQ6FactoGerador">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+
+	<!-- anexo H -->
+	<xs:simpleType name="Cat_M3V2026_AnexoHQ4Rendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoHQ6BBeneficios">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoHQ6C1DespesaEncargo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoHQ6C11DespesaEncargo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoHQ6C2DespesaEncargo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoHQ7Encargos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoHQ10DespesaEncargo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_TipoPredio">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_TerritorioIntRegAut">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+
+	<!-- anexo J -->
+	<xs:simpleType name="Cat_M3V2026_Paises">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_PaisesSemPortugal">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoJQ4Rendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoJQ5Rendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoJQ6Rendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoJQ7Rendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoJQ8Rendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoJQ91BRendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoJQ92ACodigoAlienacao">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoJQ92BRendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoJQ10Quadros">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+
+	<!-- anexo L -->
+	<xs:simpleType name="Cat_M3V2026_AnexoLQ4ARendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoLQ4BRendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_CodigoAtividadePortaria2024">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoLQ04EntidadeRegisto">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoLQ1Regime">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoLQ05AQuadros">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoLQ05BQuadros">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoLQ05BCodRendimento">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoLQ05CatAouB">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoLQ05CatAouH">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="RadioTributacaoAutonomaOuEnglobamentoA">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP27" value="1" />
+			<xs:enumeration id="OP28" value="2" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioTributacaoAutonomaOuEnglobamentoB">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP29" value="3" />
+			<xs:enumeration id="OP30" value="4" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioTributacaoAutonomaOuEnglobamentoAH">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP38" value="11" />
+			<xs:enumeration id="OP39" value="12" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioIsencaoOuCreditoImposto">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP31" value="5" />
+			<xs:enumeration id="OP32" value="6" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RadioIsencaoOuCreditoImpostoPos2020">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP40" value="13" />
+			<xs:enumeration id="OP41" value="14" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- anexo B -->
+	<xs:simpleType name="Cat_M3V2026_AnexoBRendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoBQ8Rendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoBq10TransferenciaOuAlienacao">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoBQ13AreaContencao">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoBQ17A">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoBQ17C">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AlienacaoOuAfetacao">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="RadioRegimeIsolado">
+		<xs:restriction base="xs:string">
+			<xs:enumeration id="OP33" value="1" />
+			<xs:enumeration id="OP34" value="2" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- anexo C -->
+	<xs:simpleType name="Cat_M3V2026_AnexoCQ15FactoJustoImpedimento">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+
+
+	<!-- anexo D -->
+	<xs:simpleType name="Cat_M3V2026_AnexoDq04T01Tipo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoDq04T03Tipo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoDQ4DRendimentos">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoDq09T02Codigo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoDq09T01Codigo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoDq10FormaDeterminacaoRendimento">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+
+
+	<!-- anexo E -->
+	<xs:simpleType name="Cat_M3V2026_AnexoEQ04Rendimentos">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoEQ05Quadros">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+
+
+	<!-- anexo F -->
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ4NaturezaRendas">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ4NaturezaRendimento">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ4MotivoCessacaoDHD">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ044Quadros">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ5NaturezaRendas">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ6DNaturezaPrograma">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ6ENaturezaPrograma">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ7InvestimentoColetivo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ08Quadros">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ09Quadros">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ10RegimeFiscal">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoFQ10MotivoCessacaoContrato">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+
+
+	<!-- anexo G -->
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ4BensMoveisImoveis">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ04DT01Finalidade">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ05A2T01Codigo">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ7CodigoOperacao">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ9Codigo">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ10Codigo">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ11ACodigo">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ11BCodigo">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ13CodigoOperacao">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ14CodigoOperacao">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoGQ14Quadros">
+		<xs:restriction base="xs:string" />
+	</xs:simpleType>
+
+	<!-- anexo G1 -->
+	<xs:simpleType name="Cat_M3V2026_AnexoG1Q4Codigo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoG1Q5Codigo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoG1Q6TipoOperacao">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_AnexoG1Q8Codigo">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+	<xs:simpleType name="Cat_M3V2026_PaisesParaisosFiscais">
+		<xs:restriction base="xs:long" />
+	</xs:simpleType>
+
+
+	<!-- anexo I -->
+
+</xs:schema>

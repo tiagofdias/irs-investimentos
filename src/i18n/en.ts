@@ -29,6 +29,8 @@ export const en: Messages = {
     title: "Check",
     help: "Compare each row with the report. Untick the ones you do not want.",
     empty: "Rows appear here after you choose your reports.",
+    annexGSales:
+      "The return already has sales in Anexo G, table 9, perhaps pre-filled. Do not declare the same sale in both annexes. The tax authority's guide puts sales of shares in non-resident companies and of non-resident funds in Anexo J.",
     include: "Include",
     source: "Source",
     edit: "Edit",
@@ -97,6 +99,8 @@ export const en: Messages = {
     alreadyInDeclaration:
       "The return already has an identical row, so this one was left out.",
     possibleDuplicate: "Another report has an identical row.",
+    alreadyInAnnexG:
+      "This sale is already in Anexo G, table 9, so it was left out. To declare it in Anexo J, first delete it from Anexo G on the portal.",
     checkFundIncomeCode:
       "Distribution from a fund or ETF: choose the code that applies.",
     checkLendingIncomeCode:

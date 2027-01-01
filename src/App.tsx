@@ -7,10 +7,11 @@ import { ReviewTable } from "./components/ReviewTable";
 import { Step } from "./components/Step";
 import {
   type Declaration,
+  readAnnexGSales,
   readDeclaration,
   readDeclaredRows,
 } from "./declaration/readDeclaration";
-import { flagDuplicates, type TaxRow } from "./domain/rows";
+import { flagAnnexGSales, flagDuplicates, type TaxRow } from "./domain/rows";
 import {
   describeError,
   type Language,
@@ -44,6 +45,10 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
   const [files, setFiles] = useState<ReportFile[]>([]);
   const [rows, setRows] = useState<TaxRow[]>([]);
   const [isReading, setIsReading] = useState(false);
+
+  const annexGSales = declaration ? readAnnexGSales(declaration) : [];
+  const mayRepeatAnnexG =
+    annexGSales.length > 0 && rows.some(({ tableId }) => tableId === "J92A");
 
   /** Rows are compared with one person's annex, so a new one starts over. */
   function clearReports() {
@@ -81,7 +86,7 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
       return [
         ...known,
         ...flagDuplicates(
-          newRows,
+          flagAnnexGSales(newRows, annexGSales),
           known,
           declaredRows,
           declaration.rules.tables,
@@ -169,6 +174,9 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
           title={messages.review.title}
           help={rows.length > 0 ? messages.review.help : messages.review.empty}
         >
+          {mayRepeatAnnexG && (
+            <p className="note">{messages.review.annexGSales}</p>
+          )}
           {declaration &&
             TABLE_IDS.map((tableId) => {
               const tableRows = rows.filter((row) => row.tableId === tableId);

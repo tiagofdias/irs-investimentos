@@ -23,6 +23,10 @@ Os ficheiros são lidos no navegador e nunca saem do dispositivo.
 | Trade Republic | Anexo J 8 A, 9.2 A e 9.2 B; Anexo G 13                   |
 | Trading 212    | Anexo J 8 A. As vendas ainda têm de ser declaradas à mão |
 
+Se a declaração já tiver vendas no quadro 9 do Anexo G, por exemplo
+pré-preenchidas, a aplicação avisa e exclui as que forem iguais às do relatório,
+para a mesma venda não ser declarada duas vezes. Não altera o quadro 9.
+
 Ano suportado: rendimentos de 2025. A aplicação recusa os outros anos.
 
 ## Development

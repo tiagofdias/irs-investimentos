@@ -46,6 +46,8 @@ const notes: Record<RowNote, string> = {
   alreadyInDeclaration:
     "Já existe uma linha igual na declaração, por isso ficou excluída.",
   possibleDuplicate: "Há uma linha igual noutro relatório.",
+  alreadyInAnnexG:
+    "Esta venda já está no quadro 9 do Anexo G, por isso ficou excluída. Para a declarar no Anexo J, apague-a primeiro do Anexo G no Portal.",
   checkFundIncomeCode:
     "Distribuição de um fundo ou ETF: escolha o código que se aplica.",
   checkLendingIncomeCode:
@@ -91,6 +93,8 @@ export const pt = {
     title: "Verificar",
     help: "Compare cada linha com o relatório. Desmarque as que não quer incluir.",
     empty: "As linhas aparecem aqui depois de escolher os relatórios.",
+    annexGSales:
+      "A declaração já tem vendas no quadro 9 do Anexo G, talvez pré-preenchidas. Não declare a mesma venda nos dois anexos. Segundo o guia fiscal da AT, a venda de ações de sociedades não residentes e de fundos não residentes entra no Anexo J.",
     include: "Incluir",
     source: "Origem",
     edit: "Corrigir",

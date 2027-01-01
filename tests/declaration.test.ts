@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { validateXML } from "xmllint-wasm";
 import { fillDeclaration } from "../src/declaration/fillDeclaration";
 import {
+  readAnnexGSales,
   readDeclaration,
   readDeclaredRows,
 } from "../src/declaration/readDeclaration";
@@ -162,5 +163,24 @@ describe("readDeclaration", () => {
     expect(() => readDeclaration(encode(xml))).toThrow(
       expect.objectContaining({ code }),
     );
+  });
+});
+
+describe("readAnnexGSales", () => {
+  it("reads the sales in Anexo G", () => {
+    const line =
+      '<AnexoGq09T01-Linha numero="1"><NLinha>9001</NLinha>' +
+      "<ValorRealizacao>105.84</ValorRealizacao></AnexoGq09T01-Linha>";
+    const xml = original.replace(
+      "<AnexoGq09T01/>",
+      `<AnexoGq09T01>${line}</AnexoGq09T01>`,
+    );
+    expect(readAnnexGSales(readDeclaration(encode(xml)))).toEqual([
+      { NLinha: "9001", ValorRealizacao: "105.84" },
+    ]);
+  });
+
+  it("finds none when the table is empty", () => {
+    expect(readAnnexGSales(readDeclaration(encode(original)))).toEqual([]);
   });
 });

@@ -41,6 +41,9 @@ export interface Table {
   dates?: { sale: DateElements; purchase: DateElements };
 }
 
+/** Where a table is in the XML. */
+export type TableLocation = Pick<Table, "annex" | "section" | "element">;
+
 export interface YearRules {
   incomeYear: number;
   rootElement: string;
@@ -49,4 +52,6 @@ export interface YearRules {
   checkedOn: string;
   sources: { title: string; url: string }[];
   tables: Record<TableId, Table>;
+  /** Sales of securities in Anexo G, which the app reads but never fills. */
+  annexGSales: TableLocation;
 }

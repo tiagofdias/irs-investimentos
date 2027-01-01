@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { type Cells, flagDuplicates, type TaxRow } from "../src/domain/rows";
+import {
+  type Cells,
+  flagAnnexGSales,
+  flagDuplicates,
+  type TaxRow,
+} from "../src/domain/rows";
 import { validateRow } from "../src/domain/validateRow";
 import { income2025 } from "../src/rules/income2025";
 
@@ -86,5 +91,19 @@ describe("flagDuplicates", () => {
       income2025.tables,
     );
     expect(row).toMatchObject({ included: true, notes: ["possibleDuplicate"] });
+  });
+});
+
+describe("flagAnnexGSales", () => {
+  const annexGSale = { ...saleRow().cells, MesRealizacao: "06" };
+
+  it("leaves out a sale that Anexo G already has", () => {
+    const [row] = flagAnnexGSales([saleRow()], [annexGSale]);
+    expect(row).toMatchObject({ included: false, notes: ["alreadyInAnnexG"] });
+  });
+
+  it("keeps a sale with another purchase date", () => {
+    const row = saleRow({ DiaAquisicao: "27" });
+    expect(flagAnnexGSales([row], [annexGSale])).toEqual([row]);
   });
 });

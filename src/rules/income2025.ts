@@ -328,4 +328,9 @@ export const income2025: YearRules = {
     J92B: otherGains,
     G13: derivatives,
   },
+  annexGSales: {
+    annex: "AnexoG",
+    section: "Quadro09",
+    element: "AnexoGq09T01",
+  },
 };

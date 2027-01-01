@@ -4,6 +4,7 @@ import { parseAmount } from "./money";
 export type RowNote =
   | "alreadyInDeclaration"
   | "possibleDuplicate"
+  | "alreadyInAnnexG"
   | "checkFundIncomeCode"
   | "checkLendingIncomeCode"
   | "checkEntityCountry"
@@ -66,4 +67,38 @@ export function flagDuplicates(
     }
     return row;
   });
+}
+
+/** Both annexes use these element names for the same sale. */
+const SALE_DATES = [
+  "AnoRealizacao",
+  "MesRealizacao",
+  "DiaRealizacao",
+  "AnoAquisicao",
+  "MesAquisicao",
+  "DiaAquisicao",
+];
+const SALE_AMOUNTS = ["ValorRealizacao", "ValorAquisicao"];
+
+function saleSignature(cells: Cells): string {
+  return JSON.stringify([
+    ...SALE_DATES.map((element) => Number(cells[element])),
+    ...SALE_AMOUNTS.map((element) => parseAmount(cells[element] ?? "")),
+  ]);
+}
+
+/**
+ * Leaves out sales that Anexo G already has. The tax authority can pre-fill
+ * them there, and declaring them in Anexo J as well would tax them twice.
+ */
+export function flagAnnexGSales(
+  rows: TaxRow[],
+  annexGSales: readonly Cells[],
+): TaxRow[] {
+  const declared = new Set(annexGSales.map(saleSignature));
+  return rows.map((row) =>
+    row.tableId === "J92A" && declared.has(saleSignature(row.cells))
+      ? { ...row, notes: [...row.notes, "alreadyInAnnexG"], included: false }
+      : row,
+  );
 }

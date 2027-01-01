@@ -1,7 +1,7 @@
 import { AppError } from "../domain/errors";
-import type { ReportRow } from "../domain/rows";
+import type { Cells, ReportRow } from "../domain/rows";
 import { SUPPORTED_YEARS, TABLE_IDS } from "../rules";
-import type { AnnexName, Table, YearRules } from "../rules/types";
+import type { AnnexName, TableLocation, YearRules } from "../rules/types";
 import { childNamed, childrenNamed, parseXml } from "./xml";
 
 export interface Declaration {
@@ -50,12 +50,18 @@ export function findAnnex(
     : annexes[0];
 }
 
-export function findTable(annex: Element, table: Table): Element | undefined {
+export function findTable(
+  annex: Element,
+  table: TableLocation,
+): Element | undefined {
   const section = childNamed(annex, table.section);
   return section && childNamed(section, table.element);
 }
 
-export function readLines(tableElement: Element, table: Table): Element[] {
+export function readLines(
+  tableElement: Element,
+  table: TableLocation,
+): Element[] {
   return childrenNamed(tableElement, `${table.element}-Linha`);
 }
 
@@ -81,4 +87,19 @@ export function readDeclaredRows(
       notes: [],
     }));
   });
+}
+
+/** Sales the declaration has in Anexo G, often pre-filled. */
+export function readAnnexGSales({ document, rules }: Declaration): Cells[] {
+  const annex = childNamed(document.documentElement, "AnexoG");
+  const tableElement = annex && findTable(annex, rules.annexGSales);
+  if (!tableElement) return [];
+  return readLines(tableElement, rules.annexGSales).map((line) =>
+    Object.fromEntries(
+      [...line.children].map(({ localName, textContent }) => [
+        localName,
+        textContent?.trim() ?? "",
+      ]),
+    ),
+  );
 }

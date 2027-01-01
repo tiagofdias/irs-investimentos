@@ -1,0 +1,10 @@
+{
+  "schemaFile": "Suporte_Informatico_IRS_2026.zip",
+  "documents": {
+    "Modelo3IRSv2026.xsd": "76fba646d0157a25b3a44ec7292ef05cc948f47e0197ecae1082df2b21155e0a",
+    "types.xsd": "c78dfc68857fc6a568f32ada18380bae2df9c0148a2a2d8d8c3332c962609904",
+    "Mod_3_anexo_G.pdf": "cb802fbe35a6be994b40154c5b3d552e6adf53dde54c4dbba4e4f9bda8491e66",
+    "Mod_3_anexo_G1.pdf": "e54dee1c932a89125305438b40581de1f2d26ca61ef47892299fff5127b6fc63",
+    "Mod_3_anexo_J.pdf": "add7ad640fe615a881e414686370a0a6921b42d935212652f8fd4d240c065d4c"
+  }
+}

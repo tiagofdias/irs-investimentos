@@ -17,7 +17,6 @@ import {
   LanguageContext,
   useMessages,
 } from "./i18n";
-import { readPdfPages } from "./pdf/readPdfPages";
 import { TABLE_IDS } from "./rules";
 import type { YearRules } from "./rules/types";
 
@@ -231,6 +230,8 @@ async function readReportFile(
   const id = crypto.randomUUID();
   const fileName = file.name;
   try {
+    // The PDF library is large, so it only loads once a report is chosen.
+    const { readPdfPages } = await import("./pdf/readPdfPages");
     const report = readReport(await readPdfPages(file), rules.incomeYear);
     const rows = report.rows.map((row, index) => ({
       ...row,

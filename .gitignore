@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env*
+.vercel/
+
+# Real tax files must never be committed.
+/private/
+*.pdf
+*.csv
+*.xlsx

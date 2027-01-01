@@ -1,10 +1,15 @@
 import type { ReportRow } from "../domain/rows";
 
-export type ReportWarning = "yearUnknown" | "trading212SalesNotRead";
+export type ReportWarning =
+  "yearUnknown" | "trading212SalesNotRead" | "trading212HistoryComplete";
+
+export type UnreadReason =
+  "sharesChanged" | "unclearTrade" | "purchasesMissing";
 
 export interface UnreadLine {
-  page: number;
+  page?: number;
   text: string;
+  reason?: UnreadReason;
 }
 
 export interface BrokerReport {

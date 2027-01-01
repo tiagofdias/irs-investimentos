@@ -1,4 +1,4 @@
-import type { ReportWarning } from "../brokers/types";
+import type { ReportWarning, UnreadReason } from "../brokers/types";
 import type { ErrorCode } from "../domain/errors";
 import type { RowNote } from "../domain/rows";
 import type { ProblemCode } from "../domain/validateRow";
@@ -15,6 +15,11 @@ const errors: Record<ErrorCode, (detail: string) => string> = {
     `Não encontrámos linhas de IRS neste relatório da ${broker}. Confirme que é o relatório fiscal anual.`,
   reportWrongYear: (year) =>
     `O relatório é de ${year}, um ano diferente do da declaração.`,
+  csvUnreadable: () => "Não foi possível ler o ficheiro CSV.",
+  csvNotRecognised: () =>
+    "Não reconhecemos este CSV. Por agora só lemos o histórico exportado da Trading 212.",
+  historyWithoutSales: (year) =>
+    `Não encontrámos vendas de ${year} neste histórico.`,
   xmlUnreadable: () => "Não foi possível ler o ficheiro XML.",
   xmlNotDeclaration: () =>
     "Este XML não é uma declaração Modelo 3 do Portal das Finanças.",
@@ -61,7 +66,18 @@ const warnings: Record<ReportWarning, string> = {
   yearUnknown:
     "O relatório não indica o ano de forma clara. Confirme que é do ano da declaração.",
   trading212SalesNotRead:
-    "Da Trading 212 só lemos juros, dividendos e distribuições. Se vendeu ações ou ETF, acrescente essas vendas no Portal das Finanças.",
+    "Deste relatório só lemos juros, dividendos e distribuições. Se vendeu ações ou ETF, escolha também o histórico da Trading 212 em CSV.",
+  trading212HistoryComplete:
+    "Do histórico só lemos as vendas; os juros e dividendos vêm do relatório anual em PDF. O histórico tem de incluir todas as compras desde a abertura da conta. Se tiver vários ficheiros, escolha-os todos de uma vez. Um desdobramento de ações (split) pode não aparecer no histórico: confirme as quantidades. O país da fonte vem do início do ISIN.",
+};
+
+const unreadReasons: Record<UnreadReason, string> = {
+  sharesChanged:
+    "As ações mudaram por split, transferência ou operação semelhante, que ainda não sabemos tratar.",
+  unclearTrade:
+    "Uma compra ou venda deste título tem valores que não batem certo ou não estão em euros.",
+  purchasesMissing:
+    "Há mais vendas do que compras. Faltam compras antigas no histórico.",
 };
 
 export const pt = {
@@ -81,8 +97,8 @@ export const pt = {
   reports: {
     title: "Relatórios das corretoras",
     help: (brokers: string) =>
-      `Escolha os relatórios fiscais anuais em PDF. Corretoras suportadas: ${brokers}.`,
-    choose: "Escolher PDF",
+      `Escolha os relatórios fiscais anuais em PDF. Para as vendas da Trading 212, escolha também o histórico em CSV. Corretoras suportadas: ${brokers}.`,
+    choose: "Escolher ficheiros",
     reading: "A ler…",
     rows: (count: number) => (count === 1 ? "1 linha" : `${count} linhas`),
     remove: "Remover",
@@ -101,7 +117,7 @@ export const pt = {
     yes: "Sim",
     no: "Não",
     fillAnswers: (question: string, count: number) =>
-      `${question} Responder às ${count} linhas em branco:`,
+      `${question}: preencher as ${count} linhas em branco`,
   },
   annexG: {
     title: "Anexo G, quadro 9: vendas que já estão na declaração",
@@ -144,6 +160,7 @@ export const pt = {
   problems,
   notes,
   warnings,
+  unreadReasons,
   unexpectedError: "Ocorreu um erro inesperado.",
 };
 

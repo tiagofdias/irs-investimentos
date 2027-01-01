@@ -57,9 +57,11 @@ function ReportDetails({ report }: { report: BrokerReport }) {
         <div className="problem">
           <p>{messages.reports.unread}</p>
           <ul>
-            {report.unreadLines.map(({ page, text }, index) => (
+            {report.unreadLines.map(({ page, text, reason }, index) => (
               <li key={index}>
-                <code>{text}</code> ({messages.reports.page(page)})
+                <code>{text}</code>
+                {page && ` (${messages.reports.page(page)})`}
+                {reason && ` ${messages.unreadReasons[reason]}`}
               </li>
             ))}
           </ul>

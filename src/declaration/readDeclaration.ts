@@ -83,7 +83,6 @@ export function readDeclaredRows(
           readText(line, [element]),
         ]),
       ),
-      page: 0,
       notes: [],
     }));
   });

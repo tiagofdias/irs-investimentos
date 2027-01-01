@@ -41,6 +41,12 @@ export interface Table {
   dates?: { sale: DateElements; purchase: DateElements };
 }
 
+/** A column and the element that holds its total. */
+export interface ColumnSum {
+  element: string;
+  sumElement: string;
+}
+
 /** Where a table is in the XML. */
 export type TableLocation = Pick<Table, "annex" | "section" | "element">;
 
@@ -52,6 +58,11 @@ export interface YearRules {
   checkedOn: string;
   sources: { title: string; url: string }[];
   tables: Record<TableId, Table>;
-  /** Sales of securities in Anexo G, which the app reads but never fills. */
-  annexGSales: TableLocation;
+  /** Sales in Anexo G, which the app can delete but never adds. */
+  annexGSales: TableLocation & {
+    firstLine: number;
+    sums: ColumnSum[];
+    /** Element other tables use to point to a line of this one. */
+    lineReference: string;
+  };
 }

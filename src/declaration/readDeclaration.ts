@@ -103,3 +103,9 @@ export function readAnnexGSales({ document, rules }: Declaration): Cells[] {
     ),
   );
 }
+
+/** Whether another table points to a sale in Anexo G by its line number. */
+export function hasAnnexGReferences({ document, rules }: Declaration) {
+  const { lineReference } = rules.annexGSales;
+  return document.getElementsByTagNameNS("*", lineReference).length > 0;
+}

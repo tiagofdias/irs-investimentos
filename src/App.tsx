@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BROKER_NAMES, readReport } from "./brokers";
+import { AnnexGSales } from "./components/AnnexGSales";
 import { DownloadStep } from "./components/DownloadStep";
 import { FileButton } from "./components/FileButton";
 import { type ReportFile, ReportList } from "./components/ReportList";
@@ -7,11 +8,17 @@ import { ReviewTable } from "./components/ReviewTable";
 import { Step } from "./components/Step";
 import {
   type Declaration,
+  hasAnnexGReferences,
   readAnnexGSales,
   readDeclaration,
   readDeclaredRows,
 } from "./declaration/readDeclaration";
-import { flagAnnexGSales, flagDuplicates, type TaxRow } from "./domain/rows";
+import {
+  flagAnnexGSales,
+  flagDuplicates,
+  includeMovedSales,
+  type TaxRow,
+} from "./domain/rows";
 import {
   describeError,
   type Language,
@@ -44,16 +51,27 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
   const [holder, setHolder] = useState("");
   const [files, setFiles] = useState<ReportFile[]>([]);
   const [rows, setRows] = useState<TaxRow[]>([]);
+  const [removedSales, setRemovedSales] = useState<number[]>([]);
   const [isReading, setIsReading] = useState(false);
 
   const annexGSales = declaration ? readAnnexGSales(declaration) : [];
   const mayRepeatAnnexG =
     annexGSales.length > 0 && rows.some(({ tableId }) => tableId === "J92A");
 
+  function keepSales(removed: readonly number[]) {
+    return annexGSales.filter((_, position) => !removed.includes(position));
+  }
+
+  function removeSales(removed: number[]) {
+    setRemovedSales(removed);
+    setRows(includeMovedSales(rows, keepSales(removed)));
+  }
+
   /** Rows are compared with one person's annex, so a new one starts over. */
   function clearReports() {
     setFiles([]);
     setRows([]);
+    setRemovedSales([]);
   }
 
   async function chooseDeclaration([file]: File[]) {
@@ -86,7 +104,10 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
       return [
         ...known,
         ...flagDuplicates(
-          flagAnnexGSales(newRows, annexGSales),
+          includeMovedSales(
+            flagAnnexGSales(newRows, annexGSales),
+            keepSales(removedSales),
+          ),
           known,
           declaredRows,
           declaration.rules.tables,
@@ -174,8 +195,14 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
           title={messages.review.title}
           help={rows.length > 0 ? messages.review.help : messages.review.empty}
         >
-          {mayRepeatAnnexG && (
-            <p className="note">{messages.review.annexGSales}</p>
+          {declaration && mayRepeatAnnexG && (
+            <AnnexGSales
+              sales={annexGSales}
+              rows={rows}
+              removed={removedSales}
+              isLocked={hasAnnexGReferences(declaration)}
+              onChange={removeSales}
+            />
           )}
           {declaration &&
             TABLE_IDS.map((tableId) => {
@@ -204,6 +231,7 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
             declaration={declaration}
             holder={holder}
             rows={rows}
+            removedAnnexGSales={mayRepeatAnnexG ? removedSales : []}
             hasUnreadLines={files.some(
               (file) => "report" in file && file.report.unreadLines.length > 0,
             )}

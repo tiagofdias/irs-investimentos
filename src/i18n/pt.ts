@@ -47,7 +47,7 @@ const notes: Record<RowNote, string> = {
     "Já existe uma linha igual na declaração, por isso ficou excluída.",
   possibleDuplicate: "Há uma linha igual noutro relatório.",
   alreadyInAnnexG:
-    "Esta venda já está no quadro 9 do Anexo G, por isso ficou excluída. Para a declarar no Anexo J, apague-a primeiro do Anexo G no Portal.",
+    "Esta venda também está no quadro 9 do Anexo G. Só fica incluída aqui se a apagar de lá, na lista acima.",
   checkFundIncomeCode:
     "Distribuição de um fundo ou ETF: escolha o código que se aplica.",
   checkLendingIncomeCode:
@@ -93,8 +93,6 @@ export const pt = {
     title: "Verificar",
     help: "Compare cada linha com o relatório. Desmarque as que não quer incluir.",
     empty: "As linhas aparecem aqui depois de escolher os relatórios.",
-    annexGSales:
-      "A declaração já tem vendas no quadro 9 do Anexo G, talvez pré-preenchidas. Não declare a mesma venda nos dois anexos. Segundo o guia fiscal da AT, a venda de ações de sociedades não residentes e de fundos não residentes entra no Anexo J.",
     include: "Incluir",
     source: "Origem",
     edit: "Corrigir",
@@ -105,7 +103,25 @@ export const pt = {
     fillAnswers: (question: string, count: number) =>
       `${question} Responder às ${count} linhas em branco:`,
   },
+  annexG: {
+    title: "Anexo G, quadro 9: vendas que já estão na declaração",
+    help: "As Finanças podem pré-preencher aqui vendas que pertencem ao Anexo J. Segundo o guia fiscal da AT, a venda de ações de sociedades não residentes e de fundos não residentes entra no Anexo J. Marque as linhas a apagar, para a mesma venda não ficar nos dois anexos.",
+    locked:
+      "Outros quadros da declaração referem estas linhas pelo número. Apague-as no Portal das Finanças.",
+    remove: "Apagar",
+    line: "Linha",
+    issuer: "NIF da entidade emitente",
+    saleDate: "Venda",
+    saleValue: "Valor de venda",
+    purchaseDate: "Compra",
+    purchaseValue: "Valor de compra",
+    inReport: "Igual a uma venda do relatório",
+  },
   download: {
+    removed: (count: number) =>
+      count === 1
+        ? "Será apagada 1 linha do quadro 9 do Anexo G."
+        : `Serão apagadas ${count} linhas do quadro 9 do Anexo G.`,
     title: "Descarregar",
     help: "Carregue o novo ficheiro no Portal das Finanças, valide e confirme tudo antes de entregar.",
     incomplete: (count: number) =>

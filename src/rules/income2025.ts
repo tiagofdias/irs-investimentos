@@ -332,5 +332,12 @@ export const income2025: YearRules = {
     annex: "AnexoG",
     section: "Quadro09",
     element: "AnexoGq09T01",
+    firstLine: 9001,
+    sums: [
+      { element: "ValorRealizacao", sumElement: "AnexoGq09T01SomaC01" },
+      { element: "ValorAquisicao", sumElement: "AnexoGq09T01SomaC02" },
+      { element: "DespesasEncargos", sumElement: "AnexoGq09T01SomaC03" },
+    ],
+    lineReference: "CampoQ9",
   },
 };

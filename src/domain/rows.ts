@@ -87,9 +87,19 @@ function saleSignature(cells: Cells): string {
   ]);
 }
 
+export function hasSameSale(
+  rows: readonly ReportRow[],
+  annexGSale: Cells,
+): boolean {
+  const key = saleSignature(annexGSale);
+  return rows.some(
+    ({ tableId, cells }) => tableId === "J92A" && saleSignature(cells) === key,
+  );
+}
+
 /**
- * Leaves out sales that Anexo G already has. The tax authority can pre-fill
- * them there, and declaring them in Anexo J as well would tax them twice.
+ * Marks sales that Anexo G already has. The tax authority can pre-fill them
+ * there, and declaring them in Anexo J as well would tax them twice.
  */
 export function flagAnnexGSales(
   rows: TaxRow[],
@@ -99,6 +109,20 @@ export function flagAnnexGSales(
   return rows.map((row) =>
     row.tableId === "J92A" && declared.has(saleSignature(row.cells))
       ? { ...row, notes: [...row.notes, "alreadyInAnnexG"], included: false }
+      : row,
+  );
+}
+
+/** Includes a marked sale only once Anexo G no longer keeps it. */
+export function includeMovedSales(
+  rows: TaxRow[],
+  keptAnnexGSales: readonly Cells[],
+): TaxRow[] {
+  const kept = new Set(keptAnnexGSales.map(saleSignature));
+  return rows.map((row) =>
+    row.notes.includes("alreadyInAnnexG") &&
+    !row.notes.includes("alreadyInDeclaration")
+      ? { ...row, included: !kept.has(saleSignature(row.cells)) }
       : row,
   );
 }

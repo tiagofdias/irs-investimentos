@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { validateXML } from "xmllint-wasm";
 import { fillDeclaration } from "../src/declaration/fillDeclaration";
 import {
+  hasAnnexGReferences,
   readAnnexGSales,
   readDeclaration,
   readDeclaredRows,
@@ -166,21 +167,46 @@ describe("readDeclaration", () => {
   });
 });
 
-describe("readAnnexGSales", () => {
-  it("reads the sales in Anexo G", () => {
-    const line =
-      '<AnexoGq09T01-Linha numero="1"><NLinha>9001</NLinha>' +
-      "<ValorRealizacao>105.84</ValorRealizacao></AnexoGq09T01-Linha>";
-    const xml = original.replace(
-      "<AnexoGq09T01/>",
-      `<AnexoGq09T01>${line}</AnexoGq09T01>`,
-    );
-    expect(readAnnexGSales(readDeclaration(encode(xml)))).toEqual([
+describe("sales in Anexo G", () => {
+  const line = (number: number, value: string) =>
+    `<AnexoGq09T01-Linha numero="${number}"><NLinha>${9000 + number}</NLinha>` +
+    `<ValorRealizacao>${value}</ValorRealizacao></AnexoGq09T01-Linha>`;
+  const withSales = original.replace(
+    "<AnexoGq09T01/>",
+    `<AnexoGq09T01>${line(1, "105.84")}${line(2, "50.00")}</AnexoGq09T01>` +
+      "<AnexoGq09T01SomaC01>155.84</AnexoGq09T01SomaC01>",
+  );
+
+  it("are read from the declaration", () => {
+    expect(readAnnexGSales(readDeclaration(encode(withSales)))).toEqual([
       { NLinha: "9001", ValorRealizacao: "105.84" },
+      { NLinha: "9002", ValorRealizacao: "50.00" },
     ]);
+    expect(readAnnexGSales(readDeclaration(encode(original)))).toEqual([]);
   });
 
-  it("finds none when the table is empty", () => {
-    expect(readAnnexGSales(readDeclaration(encode(original)))).toEqual([]);
+  it("are deleted, with the rest renumbered and added up again", async () => {
+    const xml = fillDeclaration(
+      readDeclaration(encode(withSales)),
+      [sale],
+      HOLDER,
+      [0],
+    );
+
+    expect(await schemaErrors(xml)).toEqual([]);
+    expect(readAnnexGSales(readDeclaration(encode(xml)))).toEqual([
+      { NLinha: "9001", ValorRealizacao: "50.00" },
+    ]);
+    expect(xml).toContain("<AnexoGq09T01SomaC01>50.00</AnexoGq09T01SomaC01>");
+    expect(xml.match(/AnexoGq09T01SomaC01>/g)).toHaveLength(2);
+  });
+
+  it("cannot be deleted when another table points to them", () => {
+    const reference =
+      '<AnexoGq09AT01><AnexoGq09AT01-Linha numero="1">' +
+      "<CampoQ9>9002</CampoQ9></AnexoGq09AT01-Linha></AnexoGq09AT01>";
+    const referenced = withSales.replace("<AnexoGq09AT01/>", reference);
+    expect(hasAnnexGReferences(readDeclaration(encode(withSales)))).toBe(false);
+    expect(hasAnnexGReferences(readDeclaration(encode(referenced)))).toBe(true);
   });
 });

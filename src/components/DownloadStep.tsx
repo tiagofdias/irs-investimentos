@@ -10,6 +10,7 @@ interface Props {
   declaration: Declaration;
   holder: string;
   rows: readonly TaxRow[];
+  removedAnnexGSales: readonly number[];
   hasUnreadLines: boolean;
 }
 
@@ -28,6 +29,7 @@ export function DownloadStep({
   declaration,
   holder,
   rows,
+  removedAnnexGSales,
   hasUnreadLines,
 }: Props) {
   const { messages } = useMessages();
@@ -46,7 +48,12 @@ export function DownloadStep({
 
   function download() {
     try {
-      const xml = fillDeclaration(declaration, includedRows, holder);
+      const xml = fillDeclaration(
+        declaration,
+        includedRows,
+        holder,
+        removedAnnexGSales,
+      );
       saveFile(xml, `irs-${rules.incomeYear}-investimentos.xml`);
       setError(null);
     } catch (caught) {
@@ -69,6 +76,11 @@ export function DownloadStep({
           />
           {messages.download.acknowledge}
         </label>
+      )}
+      {removedAnnexGSales.length > 0 && (
+        <p className="note">
+          {messages.download.removed(removedAnnexGSales.length)}
+        </p>
       )}
       {incompleteCount > 0 && (
         <p className="problem">

@@ -3,7 +3,7 @@ import { formatCents, parseAmount } from "../domain/money";
 import type { Cells, ReportRow } from "../domain/rows";
 import { validateRow } from "../domain/validateRow";
 import { TABLE_IDS } from "../rules";
-import type { Column, Table } from "../rules/types";
+import type { Column, ColumnSum, Table, YearRules } from "../rules/types";
 import {
   type Declaration,
   findAnnex,
@@ -54,22 +54,24 @@ function appendRows(tableElement: Element, table: Table, rows: Cells[]): void {
 }
 
 /** Writes each column total right after the table, in the schema's order. */
-function updateTotals(tableElement: Element, table: Table): void {
+function updateTotals(
+  tableElement: Element,
+  lines: readonly Element[],
+  sums: readonly ColumnSum[],
+): void {
   const section = tableElement.parentElement;
   if (!section) return;
-  const lines = readLines(tableElement, table);
   let previous = tableElement;
 
-  for (const column of table.columns) {
-    if (!("sumElement" in column)) continue;
+  for (const { element, sumElement } of sums) {
     const total = lines.reduce((sum, line) => {
-      const value = childNamed(line, column.element)?.textContent?.trim();
+      const value = childNamed(line, element)?.textContent?.trim();
       return value ? sum + requireAmount(value) : sum;
     }, 0);
 
-    let sum = childNamed(section, column.sumElement);
+    let sum = childNamed(section, sumElement);
     if (!sum) {
-      sum = createChild(section, column.sumElement);
+      sum = createChild(section, sumElement);
       previous.after(sum);
     }
     sum.textContent = formatCents(total);
@@ -77,14 +79,38 @@ function updateTotals(tableElement: Element, table: Table): void {
   }
 }
 
+/** Deletes lines by position and renumbers the ones that stay. */
+function removeAnnexGSales(
+  document: Document,
+  { annexGSales }: YearRules,
+  positions: readonly number[],
+): void {
+  const annex = findAnnex(document, annexGSales.annex, "");
+  const tableElement = annex && findTable(annex, annexGSales);
+  if (!tableElement) throw new AppError("xmlAnnexMissing", annexGSales.annex);
+
+  const lines = readLines(tableElement, annexGSales);
+  for (const position of positions) lines[position]?.remove();
+
+  const keptLines = readLines(tableElement, annexGSales);
+  keptLines.forEach((line, index) => {
+    line.setAttribute("numero", String(index + 1));
+    const number = childNamed(line, "NLinha");
+    if (number) number.textContent = String(annexGSales.firstLine + index);
+  });
+  updateTotals(tableElement, keptLines, annexGSales.sums);
+}
+
 /**
- * Returns the declaration's XML with the rows added. Everything else in the
- * declaration stays as it was, and the original document is not changed.
+ * Returns the declaration's XML with the rows added and the chosen sales
+ * deleted from Anexo G. Everything else in the declaration stays as it was,
+ * and the original document is not changed.
  */
 export function fillDeclaration(
   declaration: Declaration,
   rows: readonly ReportRow[],
   holder: string,
+  removedAnnexGSales: readonly number[] = [],
 ): string {
   const { rules } = declaration;
   if (rows.some((row) => validateRow(row, rules).length > 0)) {
@@ -92,6 +118,9 @@ export function fillDeclaration(
   }
 
   const document = declaration.document.cloneNode(true) as Document;
+  if (removedAnnexGSales.length > 0) {
+    removeAnnexGSales(document, rules, removedAnnexGSales);
+  }
   for (const tableId of TABLE_IDS) {
     const table = rules.tables[tableId];
     const tableRows = rows.filter((row) => row.tableId === tableId);
@@ -106,7 +135,11 @@ export function fillDeclaration(
       table,
       tableRows.map(({ cells }) => cells),
     );
-    updateTotals(tableElement, table);
+    updateTotals(
+      tableElement,
+      readLines(tableElement, table),
+      table.columns.filter((column) => "sumElement" in column),
+    );
   }
   return serializeXml(document);
 }

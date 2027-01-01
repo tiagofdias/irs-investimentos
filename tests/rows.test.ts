@@ -3,6 +3,7 @@ import {
   type Cells,
   flagAnnexGSales,
   flagDuplicates,
+  includeMovedSales,
   type TaxRow,
 } from "../src/domain/rows";
 import { validateRow } from "../src/domain/validateRow";
@@ -105,5 +106,23 @@ describe("flagAnnexGSales", () => {
   it("keeps a sale with another purchase date", () => {
     const row = saleRow({ DiaAquisicao: "27" });
     expect(flagAnnexGSales([row], [annexGSale])).toEqual([row]);
+  });
+});
+
+describe("includeMovedSales", () => {
+  const sale = saleRow().cells;
+  const flagged = flagAnnexGSales([saleRow()], [sale]);
+
+  it("includes a sale once it leaves Anexo G", () => {
+    expect(includeMovedSales(flagged, [])[0]?.included).toBe(true);
+  });
+
+  it("leaves it out while Anexo G keeps an identical line", () => {
+    expect(includeMovedSales(flagged, [sale])[0]?.included).toBe(false);
+  });
+
+  it("never includes a sale that Anexo J already has", () => {
+    const rows = flagDuplicates(flagged, [], [saleRow()], income2025.tables);
+    expect(includeMovedSales(rows, [])[0]?.included).toBe(false);
   });
 });

@@ -29,8 +29,6 @@ export const en: Messages = {
     title: "Check",
     help: "Compare each row with the report. Untick the ones you do not want.",
     empty: "Rows appear here after you choose your reports.",
-    annexGSales:
-      "The return already has sales in Anexo G, table 9, perhaps pre-filled. Do not declare the same sale in both annexes. The tax authority's guide puts sales of shares in non-resident companies and of non-resident funds in Anexo J.",
     include: "Include",
     source: "Source",
     edit: "Edit",
@@ -41,7 +39,25 @@ export const en: Messages = {
     fillAnswers: (question, count) =>
       `${question} Answer the ${count} blank rows:`,
   },
+  annexG: {
+    title: "Anexo G, table 9: sales already in the return",
+    help: "The tax authority may pre-fill sales here that belong in Anexo J. Its guide puts sales of shares in non-resident companies and of non-resident funds in Anexo J. Tick the lines to delete, so the same sale is not in both annexes.",
+    locked:
+      "Other tables in the return point to these lines by number. Delete them on Portal das Finanças.",
+    remove: "Delete",
+    line: "Line",
+    issuer: "Issuer's tax number",
+    saleDate: "Sale",
+    saleValue: "Sale value",
+    purchaseDate: "Purchase",
+    purchaseValue: "Purchase value",
+    inReport: "Same as a sale in the report",
+  },
   download: {
+    removed: (count) =>
+      count === 1
+        ? "1 line will be deleted from Anexo G, table 9."
+        : `${count} lines will be deleted from Anexo G, table 9.`,
     title: "Download",
     help: "Load the new file in Portal das Finanças, validate it, and check everything before you submit.",
     incomplete: (count) =>
@@ -100,7 +116,7 @@ export const en: Messages = {
       "The return already has an identical row, so this one was left out.",
     possibleDuplicate: "Another report has an identical row.",
     alreadyInAnnexG:
-      "This sale is already in Anexo G, table 9, so it was left out. To declare it in Anexo J, first delete it from Anexo G on the portal.",
+      "This sale is also in Anexo G, table 9. It is only included here if you delete it there, in the list above.",
     checkFundIncomeCode:
       "Distribution from a fund or ETF: choose the code that applies.",
     checkLendingIncomeCode:

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { BROKER_NAMES, readReport } from "./brokers";
+import { readTrading212History } from "./brokers/trading212History";
+import type { BrokerReport } from "./brokers/types";
 import { AnnexGSales } from "./components/AnnexGSales";
 import { DownloadStep } from "./components/DownloadStep";
 import { FileButton } from "./components/FileButton";
@@ -96,9 +98,18 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
   async function addReports(chosen: File[]) {
     if (!declaration) return;
     setIsReading(true);
-    const added = await Promise.all(
-      chosen.map((file) => readReportFile(file, declaration.rules)),
-    );
+    // FIFO needs every purchase, so the exports chosen together are one history.
+    const exports = chosen.filter(isCsv);
+    const added = await Promise.all([
+      ...chosen
+        .filter((file) => !isCsv(file))
+        .map((file) =>
+          openReport([file], () => readPdfReport(file, declaration.rules)),
+        ),
+      ...(exports.length > 0
+        ? [openReport(exports, () => readHistory(exports, declaration.rules))]
+        : []),
+    ]);
     const declaredRows = readDeclaredRows(declaration, holder);
     const allRows = added.reduce((known, { rows: newRows }) => {
       return [
@@ -182,7 +193,7 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
             label={
               isReading ? messages.reports.reading : messages.reports.choose
             }
-            accept=".pdf"
+            accept=".pdf,.csv"
             multiple
             disabled={!declaration || isReading}
             onChoose={addReports}
@@ -259,16 +270,35 @@ function Page({ onToggleLanguage }: { onToggleLanguage: () => void }) {
   );
 }
 
-async function readReportFile(
+function isCsv(file: File): boolean {
+  return file.name.toLowerCase().endsWith(".csv");
+}
+
+async function readPdfReport(
   file: File,
   rules: YearRules,
+): Promise<BrokerReport> {
+  // The PDF library is large, so it only loads once a report is chosen.
+  const { readPdfPages } = await import("./pdf/readPdfPages");
+  return readReport(await readPdfPages(file), rules.incomeYear);
+}
+
+async function readHistory(
+  files: readonly File[],
+  rules: YearRules,
+): Promise<BrokerReport> {
+  const texts = await Promise.all(files.map((file) => file.text()));
+  return readTrading212History(texts, rules.incomeYear);
+}
+
+async function openReport(
+  files: readonly File[],
+  read: () => Promise<BrokerReport>,
 ): Promise<{ file: ReportFile; rows: TaxRow[] }> {
   const id = crypto.randomUUID();
-  const fileName = file.name;
+  const fileName = files.map(({ name }) => name).join(" + ");
   try {
-    // The PDF library is large, so it only loads once a report is chosen.
-    const { readPdfPages } = await import("./pdf/readPdfPages");
-    const report = readReport(await readPdfPages(file), rules.incomeYear);
+    const report = await read();
     const rows = report.rows.map((row, index) => ({
       ...row,
       id: `${id}-${index}`,

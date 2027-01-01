@@ -17,8 +17,8 @@ export const en: Messages = {
   reports: {
     title: "Broker reports",
     help: (brokers) =>
-      `Choose your yearly tax reports in PDF. Supported brokers: ${brokers}.`,
-    choose: "Choose PDF",
+      `Choose your yearly tax reports in PDF. For Trading 212 sales, also choose the history in CSV. Supported brokers: ${brokers}.`,
+    choose: "Choose files",
     reading: "Reading…",
     rows: (count) => (count === 1 ? "1 row" : `${count} rows`),
     remove: "Remove",
@@ -37,7 +37,7 @@ export const en: Messages = {
     yes: "Yes",
     no: "No",
     fillAnswers: (question, count) =>
-      `${question} Answer the ${count} blank rows:`,
+      `${question}: fill in the ${count} blank rows`,
   },
   annexG: {
     title: "Anexo G, table 9: sales already in the return",
@@ -86,6 +86,11 @@ export const en: Messages = {
       `We found no IRS rows in this ${broker} report. Check that it is the yearly tax report.`,
     reportWrongYear: (year) =>
       `The report is from ${year}, which is not the year of the tax return.`,
+    csvUnreadable: () => "The CSV file could not be read.",
+    csvNotRecognised: () =>
+      "We do not recognise this CSV. For now we only read the history exported from Trading 212.",
+    historyWithoutSales: (year) =>
+      `We found no sales from ${year} in this history.`,
     xmlUnreadable: () => "The XML file could not be read.",
     xmlNotDeclaration: () =>
       "This XML is not a Modelo 3 return from Portal das Finanças.",
@@ -129,7 +134,17 @@ export const en: Messages = {
     yearUnknown:
       "The report does not state its year clearly. Check that it matches the tax return.",
     trading212SalesNotRead:
-      "For Trading 212 we only read interest, dividends and distributions. If you sold shares or ETFs, add those sales on Portal das Finanças.",
+      "From this report we only read interest, dividends and distributions. If you sold shares or ETFs, also choose your Trading 212 history in CSV.",
+    trading212HistoryComplete:
+      "From the history we only read sales; interest and dividends come from the yearly PDF statement. The history must include every purchase since the account was opened. If you have several files, choose them all at once. A share split may be absent from the history: check the quantities. The source country comes from the start of the ISIN.",
+  },
+  unreadReasons: {
+    sharesChanged:
+      "The shares changed through a split, transfer or similar event, which we cannot handle yet.",
+    unclearTrade:
+      "A purchase or sale of this security has values that do not add up or are not in euros.",
+    purchasesMissing:
+      "More was sold than bought. Older purchases are missing from the history.",
   },
   unexpectedError: "Something unexpected went wrong.",
 };

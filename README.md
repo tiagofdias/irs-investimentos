@@ -13,15 +13,15 @@ Os ficheiros são lidos no navegador e nunca saem do dispositivo.
 ## O que faz
 
 1. Lê o XML da declaração gravado no Portal das Finanças.
-2. Lê os relatórios das corretoras em PDF.
+2. Lê os relatórios das corretoras em PDF e o histórico da Trading 212 em CSV.
 3. Mostra cada linha com a sua origem, para verificar e corrigir.
 4. Cria um novo XML para carregar no Portal.
 
-| Corretora      | Quadros lidos                                            |
-| -------------- | -------------------------------------------------------- |
-| XTB            | Anexo J 8 A, 9.2 A e 9.2 B; Anexo G 13                   |
-| Trade Republic | Anexo J 8 A, 9.2 A e 9.2 B; Anexo G 13                   |
-| Trading 212    | Anexo J 8 A. As vendas ainda têm de ser declaradas à mão |
+| Corretora      | Quadros lidos                                          |
+| -------------- | ------------------------------------------------------ |
+| XTB            | Anexo J 8 A, 9.2 A e 9.2 B; Anexo G 13                 |
+| Trade Republic | Anexo J 8 A, 9.2 A e 9.2 B; Anexo G 13                 |
+| Trading 212    | Anexo J 8 A (PDF) e 9.2 A (histórico em CSV, com FIFO) |
 
 Se a declaração já tiver vendas no quadro 9 do Anexo G, por exemplo
 pré-preenchidas, a aplicação mostra-as para poder apagar as que pertencem ao
@@ -47,7 +47,7 @@ npm run build
 | `src/rules`       | Official tables, columns and codes for each year    |
 | `src/brokers`     | One reader per broker                               |
 | `src/declaration` | Reads and fills in the declaration's XML            |
-| `src/domain`      | Amounts, rows, and their validation                 |
+| `src/domain`      | Amounts, FIFO, rows, and their validation           |
 | `scripts`         | Daily check for changes to the official form        |
 | `tests/schema`    | The tax authority's schema, used to test the output |
 

@@ -3,6 +3,7 @@ import type { Cells, TaxRow } from "../domain/rows";
 import { type Problem, validateRow } from "../domain/validateRow";
 import { useMessages } from "../i18n";
 import type { Column, Table, YearRules } from "../rules/types";
+import { columnOptions } from "./columnOptions";
 import { RowEditor } from "./RowEditor";
 
 interface Props {
@@ -82,7 +83,13 @@ export function ReviewTable({ table, rules, rows, onChange }: Props) {
                       />
                     ))}
                     <td>
-                      {row.fileName}, {messages.reports.page(row.page)}
+                      {[
+                        row.fileName,
+                        row.page && messages.reports.page(row.page),
+                        row.security,
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
                     </td>
                   </tr>
                   {(isEdited ||
@@ -170,10 +177,11 @@ interface BlankAnswersProps {
   onChange: (rows: TaxRow[]) => void;
 }
 
-/** Answers a yes/no question for every row where it is still missing. */
+/** Fills in a value for every row where it is still missing. */
 function BlankAnswers({ column, rules, rows, onChange }: BlankAnswersProps) {
   const { language, messages } = useMessages();
-  if (column.kind !== "yesNo") return null;
+  const options = columnOptions(column, language, messages);
+  if (!options) return null;
 
   const blankIds = rows
     .filter(
@@ -187,7 +195,7 @@ function BlankAnswers({ column, rules, rows, onChange }: BlankAnswersProps) {
     .map(({ id }) => id);
   if (blankIds.length < 2) return null;
 
-  function answer(value: "S" | "N") {
+  function answer(value: string) {
     onChange(
       rows.map((row) =>
         blankIds.includes(row.id)
@@ -198,14 +206,16 @@ function BlankAnswers({ column, rules, rows, onChange }: BlankAnswersProps) {
   }
 
   return (
-    <p className="blank-answers">
+    <label className="blank-answers">
       {messages.review.fillAnswers(column.label[language], blankIds.length)}
-      <button type="button" onClick={() => answer("S")}>
-        {messages.review.yes}
-      </button>
-      <button type="button" onClick={() => answer("N")}>
-        {messages.review.no}
-      </button>
-    </p>
+      <select value="" onChange={({ target }) => answer(target.value)}>
+        <option value="">{messages.review.choose}</option>
+        {options.map(([value, label]) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

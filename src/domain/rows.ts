@@ -16,7 +16,10 @@ export type Cells = Record<string, string>;
 export interface ReportRow {
   tableId: TableId;
   cells: Cells;
-  page: number;
+  /** Where the row is in a PDF report. */
+  page?: number;
+  /** The security sold, when the report names it. */
+  security?: string;
   notes: RowNote[];
 }
 
